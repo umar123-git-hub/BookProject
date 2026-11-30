@@ -2,7 +2,7 @@
   <Teleport to="#Tel">
     <div
       @click="closeDia"
-      class="fixed inset-0 w-full h-full z-20 bg-black/70"
+      class="fixed inset-0 w-full h-full z-50 bg-black/70"
       :class="logTimeDiaMarker ? 'hidden' : ''"
     >
       <!--=================== ABSOLUTE AREA ========================-->
@@ -159,9 +159,15 @@
                           placeholder="Type here ..."
                           class="outline-none ring ring-gray-400 focus:ring-gray-500 bg-white py-1 text-black placeholder:text-black text-xs px-2 rounded"
                         />
-
                         <div
-                          class="flex items-center w-full gap-2 line-clamp-1 border border-gray-400 text-xs rounded overflow-auto scrollbar-thin"
+                          class="w-full"
+                          v-if="taskLocal.tags.length == 0"
+                        >
+                          Please Enter
+                        </div>
+                        <div
+                          v-else
+                          class="flex items-center w-full gap-2 line-clamp-1 border border-gray-400 text-xs rounded overflow-x-auto scrollCustom"
                         >
                           <template v-for="tag in taskLocal.tags">
                             <div
@@ -408,7 +414,7 @@
                             />
                           </div>
                         </template>
-                        <template #dropsPanel="{ drop }">
+                        <template #singleDropPanel="{ drop }">
                           <div
                             class="text-xs transition-all duration-200 hover:bg-mauve-400 px-2 py-1"
                           >
@@ -452,7 +458,7 @@
                             />
                           </div>
                         </template>
-                        <template #dropsPanel="{ drop }">
+                        <template #singleDropPanel="{ drop }">
                           <div
                             class="text-xs transition-all duration-200 hover:bg-mauve-400 px-2 py-1"
                           >
@@ -694,6 +700,9 @@ const logTimeSelectArr = ref([
 // LABEL WORK
 const labelModel = ref("");
 const labelPush = () => {
+  if (labelModel.value == "") {
+    return;
+  }
   taskLocal.value.tags.push(labelModel.value);
   labelModel.value = "";
 };
@@ -775,5 +784,15 @@ onMounted(() => {
 .conversionTransition-enter-active,
 .conversionTransition-leave-active {
   transition: all 0.5s ease;
+}
+.scrollCustom::-webkit-scrollbar {
+  width: 10px; /* Vertical scrollbar width */
+  height: 8px; /* Horizontal scrollbar height */
+  background: #000000;
+}
+.scrollCustom::-webkit-scrollbar-thumb {
+  background: #6b7280;
+  border-radius: 9999px;
+  border: 1px solid #f3f4f6; /* Creates padding around the thumb */
 }
 </style>
